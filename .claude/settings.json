@@ -1,0 +1,58 @@
+{
+  "defaultPermissionMode": "default",
+  "permissionMode": "default",
+  "autoArchiveOnPrClose": false,
+  "keepAwakeWhileWorking": true,
+  "promptSuggestions": true,
+  "questionNotifications": false,
+  "taskCompleteNotifications": false,
+  "branchPrefix": "basis-",
+  "connectNewSessionsToRemoteControl": false,
+  "outputStyle": "default",
+  "drawAttentionOnNotifications": true,
+  "notificationSound": "default",
+  "keepAwakeOnBattery": false,
+
+  "hooks": {
+    "preToolUse": [
+      {
+        "match": "shell:bash",
+        "commands": [
+          {
+            "action": "deny",
+            "message": "Bash commands are not permitted in Phase 0. Use PowerShell or MCP tools instead."
+          }
+        ]
+      },
+      {
+        "match": "shell:powershell",
+        "commands": [
+          {
+            "action": "allow",
+            "message": "PowerShell commands allowed for project setup tasks"
+          }
+        ]
+      },
+      {
+        "match": "shell:python",
+        "commands": [
+          {
+            "action": "deny",
+            "message": "Python execution not permitted in Phase 0 without CTO approval"
+          }
+        ]
+      }
+    ],
+    "postToolUse": [
+      {
+        "match": "*.md",
+        "commands": [
+          {
+            "action": "log",
+            "message": "Markdown file modified - ensure fictional demonstration data only"
+          }
+        ]
+      }
+    ]
+  }
+}
